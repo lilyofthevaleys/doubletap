@@ -50,6 +50,14 @@ fieldset li button { font-size: 0.8rem; background: transparent; border-color: t
 .verdict .over dd { color: var(--red); }
 .verdict ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--red); }
 .verdict .holds { color: var(--blue); }
+.verdict p { margin: 14px 0 0; color: var(--faint); }
+.scrub { margin-top: 16px; }
+.scrub .play { background: var(--ink); color: var(--paper); border-color: var(--ink); min-width: 104px; font-weight: 600; }
+.replay .scroller { max-height: min(60vh, 560px); overflow-y: auto; }
+.replay thead th { position: sticky; top: 0; background: var(--sheet); }
+.switch { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; font-size: 0.9rem; cursor: pointer; }
+.switch input { width: 18px; height: 18px; accent-color: var(--ink); }
+.results code { display: block; font: 0.75rem var(--mono); color: var(--faint); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .notice { margin: 0 0 16px; padding: 10px 14px; background: var(--blue-wash); border-radius: 6px; }
 .scrub { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
@@ -82,6 +90,8 @@ footer { padding-block: 40px 96px; }
   .run { order: -1; }
   /* One stream in place of six columns: each event names its party. */
   .replay table { min-width: 0; }
+  .scrub { flex-wrap: wrap; }
+  .scrub input { flex-basis: 60%; }
   .replay table, .replay tbody { display: block; }
   .replay thead { display: none; }
   .replay tbody tr { display: grid; grid-template-columns: 76px minmax(0, 1fr); border-top: 1px solid var(--rule); }

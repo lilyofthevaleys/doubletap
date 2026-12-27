@@ -137,7 +137,7 @@ export function describeFault(fault: Fault): string {
     case 'cut-answer': return `${call}: the connection closes inside the answer`;
     case 'gateway-timeout': return `${call}: a gateway answers 504 after ${seconds(fault.ms)}, the server goes on`;
     case 'duplicate': return `${call}: the browser sends it ${fault.copies} times, ${seconds(fault.gapMs)} apart`;
-    case 'stall': return `${call}: the server sits on it for ${seconds(fault.ms)}`;
+    case 'stall': return `${call}: the server is busy for ${seconds(fault.ms)} first`;
     case 'crash': return `${call}: the server dies ${fault.point.replace('-', ' the ')}`;
     case 'reload': return `${call}: the visitor reloads the page ${seconds(fault.ms)} after it is sent`;
     case 'stop': return `${call}: the visitor presses Stop ${seconds(fault.ms)} after it is sent`;
