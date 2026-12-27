@@ -107,7 +107,12 @@ function OpenedRun({ opened: { file, again }, onSave, onClose }: { opened: Opene
 export function App() {
   const [{ plan, problem }, setAsked] = useState(planOfLink);
   const [build, setBuild] = useState<Build>('main');
-  const [result, setResult] = useState<RunResult | null>(null);
+  const [result, setShownResult] = useState<RunResult | null>(null);
+  const latest = useRef<RunResult | null>(null);
+  const setResult = useCallback((next: RunResult) => {
+    latest.current = next;
+    setShownResult(next);
+  }, []);
   const [step, setStep] = useState(1);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -159,10 +164,14 @@ export function App() {
       }
     }, (error: Error) => current && setNotice(`The run failed: ${error.message}`));
     return () => { current = false; };
-  }, [plan, build, opened]);
+  }, [plan, build, opened, setResult]);
 
   // A run can arrive just as the timer of the story before it fires, and must keep its own step.
-  const advance = useCallback((from: number) => setStep((now) => (now === from ? from + 1 : now)), []);
+  const advance = useCallback((of: RunResult, from: number) => {
+    if (latest.current === of) {
+      setStep((now) => (now === from ? from + 1 : now));
+    }
+  }, []);
 
   const showRun = (next: Opened, ran: RunResult | null) => {
     setOpened(next);

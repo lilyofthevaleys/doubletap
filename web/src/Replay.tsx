@@ -23,8 +23,8 @@ interface Props {
   playing: boolean;
   technical: boolean;
   onStep: (step: number) => void;
-  // Plays on from this step, unless the replay is somewhere else by now.
-  onAdvance: (from: number) => void;
+  // Plays on from this step of this run, unless the page shows something else by now.
+  onAdvance: (of: RunResult, from: number) => void;
   onPlaying: (playing: boolean) => void;
   onTechnical: (technical: boolean) => void;
 }
@@ -42,7 +42,7 @@ export function Replay({ result, step, playing, technical, onStep, onAdvance, on
       onPlaying(false);
       return;
     }
-    const timer = setTimeout(() => onAdvance(step), pauseAfter(result.trace[step - 1]));
+    const timer = setTimeout(() => onAdvance(result, step), pauseAfter(result.trace[step - 1]));
     return () => clearTimeout(timer);
   }, [playing, step, last, result, onAdvance, onPlaying]);
 
