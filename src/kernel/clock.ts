@@ -59,6 +59,7 @@ export class VirtualClock implements Clock {
   private nextId = 1;
   private readonly timers = new Map<number, Timer>();
   private reading = 0;
+  private readonly held = new Set<Promise<unknown>>();
   private readonly restore: (() => void)[] = [];
   private readonly random: Random;
   private readonly quietTurns: number;
@@ -83,6 +84,18 @@ export class VirtualClock implements Clock {
 
   cancel(id: unknown): void {
     this.timers.delete(Number(id));
+  }
+
+  // Stands still until `work` settles, for work the world outside the simulation does, such as a real model's answer.
+  // It takes no virtual time.
+  async hold<T>(work: Promise<T>): Promise<T> {
+    const settled = work.then(() => {}, () => {});
+    this.held.add(settled);
+    try {
+      return await work;
+    } finally {
+      this.held.delete(settled);
+    }
   }
 
   private schedule(run: () => void, delay: unknown, every?: number): number {
@@ -110,8 +123,13 @@ export class VirtualClock implements Clock {
       if (turn > MAX_TURNS_PER_INSTANT) {
         throw new Error(`The simulation never went quiet at ${this.time} ms`);
       }
+      if (this.held.size > 0) {
+        // Waits without spinning, since a model takes seconds.
+        await Promise.race(this.held);
+        turn = 0;
+      }
       await realTurn();
-      calm = this.reading > 0 ? 0 : calm + 1;
+      calm = this.reading > 0 || this.held.size > 0 ? 0 : calm + 1;
     }
   }
 

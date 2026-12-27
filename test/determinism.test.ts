@@ -11,7 +11,7 @@ const sdk = await loadSdk();
 test('the same plan gives the same trace, however long the clock waits at each instant', async () => {
   for (let seed = 1; seed <= 250; seed += 1) {
     const plan = randomPlan(seed);
-    const [once, slower] = [await runPlan(plan, sdk), await runPlan(plan, sdk, 5)];
+    const [once, slower] = [await runPlan(plan, sdk), await runPlan(plan, sdk, { quietTurns: 5 })];
     assert.equal(once.hash, slower.hash, `seed ${seed}`);
   }
 });

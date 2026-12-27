@@ -37,6 +37,7 @@
     "test:web": "playwright test",
     "results": "node scripts/results.mjs",
     "dev": "vite --config web/vite.config.ts",
-    "build": "vite build --config web/vite.config.ts"
+    "build": "vite build --config web/vite.config.ts",
+    "bench": "node --env-file-if-exists=.env src/bench/cli.ts"
   }
 }

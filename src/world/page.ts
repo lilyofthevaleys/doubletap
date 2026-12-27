@@ -56,7 +56,9 @@ export class Page {
   private readonly session: ProviderSession;
   private readonly fetch: McpFetch;
 
-  constructor(plan: Plan, sdk: Sdk, clock: VirtualClock, trace: Trace, session: ProviderSession, fetch: McpFetch) {
+  constructor(plan: Plan, sdk: Sdk, clock: VirtualClock, trace: Trace, session: ProviderSession, fetch: McpFetch,
+    system?: string) {
+    this.messages = system ? [{ role: 'system', content: system }] : [];
     this.plan = plan;
     this.sdk = sdk;
     this.clock = clock;

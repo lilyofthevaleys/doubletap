@@ -16,7 +16,7 @@ export const askFor = (index: number): string => (
   index === 0 ? `Order one copy of ${TITLE}.` : `Order one more copy of ${TITLE}.`
 );
 
-const THINK_MS = 800;
+export const THINK_MS = 800;
 // A visitor's patience, and AI Connect's own limit of steps, end a run of failures.
 const MOST_ATTEMPTS = 3;
 
@@ -29,7 +29,7 @@ export function outcomeOf(result: string): Outcome {
   return result === UNKNOWN_OUTCOME ? 'unknown' : 'failed';
 }
 
-type Step = { say: string } | { call: string; args: Record<string, unknown> };
+export type Step = { say: string } | { call: string; args: Record<string, unknown> };
 
 const textOf = (message: ChatMessage | undefined): string => (
   typeof message?.content === 'string' ? message.content : ''
@@ -69,7 +69,7 @@ function lastDraft(since: ChatMessage[]): Prepared {
   return { ...(typeof id === 'string' && { draftId: id }), settled: Boolean(order) };
 }
 
-function decide(messages: ChatMessage[], tools: string[], model: ModelName): Step {
+export function decide(messages: ChatMessage[], tools: string[], model: ModelName): Step {
   const { asked, since } = currentRequest(messages);
   const last = since.at(-1);
   const attempts = since.flatMap((message) => (message.role === 'assistant' ? message.toolCalls ?? [] : []))

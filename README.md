@@ -71,6 +71,19 @@ npx playwright install chromium
 npm run test:web
 ```
 
+### Test real models
+
+`npm run bench` puts Claude, GPT and Gemini in place of the scripted model. Each meets the same six situations, with two shop designs and two sets of instructions, and the report counts how often the customer pays twice. **No results are published here yet.**
+
+```bash
+npm run sdk
+npm run bench               # rehearses with the scripted model, free, and estimates the cost
+npm run bench -- --pay 10   # asks the real models through OpenRouter, within a $10 budget for this run
+npm run bench -- --replay   # repeats a recorded run, free and without a key
+```
+
+A paid run reads `OPENROUTER_API_KEY` from the environment or from `.env`, which Git ignores. Every answer is recorded, so a run that stops early goes on where it stopped. A failure is tied to the model's nth order, so a model that lists the orders first still meets it.
+
 ### Test your own server
 
 The probe sends real calls, so it only takes a server on your machine unless you add `--allow-remote`.
@@ -101,7 +114,7 @@ The web page has an AI Connect chat whose tools are the simulator. Your own Chat
 
 ## What this does not show
 
-- The model is a script with three temperaments. A real model may do better or worse.
+- The model in the search and on the page is a script with three temperaments. A real model may do better or worse, which is what `npm run bench` is for.
 - Up to two failures at fixed times is a bounded search, and `fuzz` only samples beyond it. Zero found is not a proof.
 - The shops are small examples written for this project. `unique-key` follows the order of work in AI Connect's README, and charging before writing is this project's choice.
 - MCP Tasks, second factors and cosigning are not covered.
