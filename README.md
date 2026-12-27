@@ -61,6 +61,16 @@ node src/cli.ts check --shop unique-key
 
 `npm run sdk` builds AI Connect's main branch. Add `--sdk .sdk/main` to any search to test that build.
 
+To run the tests, build that branch first:
+
+```bash
+npm run sdk
+npm test
+npm run build
+npx playwright install chromium
+npm run test:web
+```
+
 ### Test your own server
 
 The probe sends real calls, so it only takes a server on your machine unless you add `--allow-remote`.
