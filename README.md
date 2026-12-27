@@ -1,0 +1,99 @@
+# Doubletap
+
+Doubletap finds the network failure that makes an AI agent place your order twice, and shrinks it to the smallest one.
+
+It runs the real tool loop and MCP client of [AI Connect](https://github.com/tensorpass/aiconnect) against a real MCP server, on a virtual clock. It loses answers, repeats requests, kills the server halfway and reloads the page. Then it counts the orders and the charges.
+
+**[Replay a failure in your browser](https://lilyofthevaleys.github.io/doubletap/)**
+
+![A replay: the visitor asked for one book, and the shop wrote two orders and charged twice](docs/replay.png)
+
+## What it found
+
+The search ran every schedule of up to two failures against five ways to write `place_order`, on AI Connect's main branch at [291a1cb](https://github.com/tensorpass/aiconnect/commit/291a1cb6565d8ce4f81eadaf563d2d18144a8810) (27 December 2026).
+
+| Shop server | Schedules | Charged twice | Charged, no order |
+| --- | ---: | ---: | ---: |
+| `trusting`: runs every call | 13,992 | 6,230 | 1,872 |
+| `check-then-write`: looks the key up first | 13,992 | 5,480 | 1,872 |
+| `unique-key`: AI Connect's documented recipe | 13,992 | 4,610 | 1,818 |
+| `time-window`: the recipe, and no repeat within a minute | 13,404 | 678 | 1,162 |
+| `draft`: the model orders a draft by its id | 38,182 | **0** | **0** |
+
+These counts compare the shops with each other. They are not odds: real networks do not pick failures evenly.
+
+1. **"Check before doing it again" is not enough.** If the first order is still in a queue when AI Connect gives up on it, the model checks, sees no order and orders again. Then the first one goes through. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2FyZWZ1bCIsImFwcHJvdmFsIjoib2ZmIiwib3JkZXJzIjoxLCJzaXRlRGVhZGxpbmVNcyI6bnVsbCwiZmF1bHRzIjpbeyJraW5kIjoic3RhbGwiLCJjYWxsIjowLCJtcyI6NjUwMDB9XX0)
+2. **On npm, the idempotency key is not there yet.** AI Connect's README says each call carries one. That code was merged 16 hours after 0.1.27, the latest release on 28 December 2026. The README's sample server makes up a random key when none arrives, so nothing warns the site. On 0.1.27 the first three shops above get identical counts: the key changes nothing.
+3. **A one minute window closes just before the retry.** When the connection closes inside an answer, AI Connect waits 60 seconds for the rest. A model that then calls again arrives 60.3 seconds after the first order. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidGltZS13aW5kb3ciLCJtb2RlbCI6ImVhZ2VyIiwiYXBwcm92YWwiOiJvZmYiLCJvcmRlcnMiOjEsInNpdGVEZWFkbGluZU1zIjpudWxsLCJmYXVsdHMiOlt7ImtpbmQiOiJjdXQtYW5zd2VyIiwiY2FsbCI6MH1dfQ)
+4. **A site's own fetch timeout reads as a failure.** The model is told the order failed while it is going through. This is AI Connect's open issue [#1725](https://github.com/tensorpass/aiconnect/issues/1725), which the search found by itself. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2FyZWZ1bCIsImFwcHJvdmFsIjoib2ZmIiwib3JkZXJzIjoxLCJzaXRlRGVhZGxpbmVNcyI6MTAwMDAsImZhdWx0cyI6W3sia2luZCI6InN0YWxsIiwiY2FsbCI6MCwibXMiOjY1MDAwfV19)
+5. **A crash between the charge and the order keeps the money.** [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2F1dGlvdXMiLCJhcHByb3ZhbCI6Im9mZiIsIm9yZGVycyI6MSwic2l0ZURlYWRsaW5lTXMiOm51bGwsImZhdWx0cyI6W3sia2luZCI6ImNyYXNoIiwiY2FsbCI6MCwicG9pbnQiOiJhZnRlci1jaGFyZ2UifV19)
+
+## The shop that holds
+
+A key made for each call cannot survive a model that calls again, since the new call has a new key. The `draft` shop in [src/shops/index.ts](src/shops/index.ts) gives the model something to hold on to:
+
+1. `prepare_order` returns a `draft_id` and charges nothing. Asking again for the same book returns the same draft.
+2. `place_order` takes the `draft_id`, which is the unique column of the order and the key of the payment.
+3. The order is written as pending before the card is charged, so a restarted server can finish it.
+
+The same slow queue then leaves one order and one charge. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoiZHJhZnQiLCJtb2RlbCI6ImNhcmVmdWwiLCJhcHByb3ZhbCI6Im9mZiIsIm9yZGVycyI6MSwic2l0ZURlYWRsaW5lTXMiOm51bGwsImZhdWx0cyI6W3sia2luZCI6InN0YWxsIiwiY2FsbCI6MSwibXMiOjY1MDAwfV19)
+
+Its limit: if the model asks for `another` copy when the visitor did not, the shop cannot tell. An approval card still has to catch that.
+
+## Try it
+
+You need Node.js 24 or later.
+
+```bash
+git clone https://github.com/lilyofthevaleys/doubletap.git
+cd doubletap
+npm ci
+node src/cli.ts check --shop unique-key
+```
+
+| Command | What it does |
+| --- | --- |
+| `check --depth 2` | Runs every schedule of up to two failures. |
+| `run <plan>` | Replays one schedule from a file, JSON or a replay link. |
+| `shrink <plan>` | Reduces a failing schedule until nothing can be taken out. |
+| `fuzz --runs 1000` | Tries up to four failures at random times. |
+| `probe <url>` | Repeats, races and cuts a call to your own MCP server. |
+
+`npm run sdk` builds AI Connect's main branch. Add `--sdk .sdk/main` to any search to test that build.
+
+### Test your own server
+
+The probe sends real calls, so it only takes a server on your machine unless you add `--allow-remote`.
+
+```bash
+node src/cli.ts probe http://localhost:3000/api/mcp \
+  --tool place_order --args '{"title":"Piranesi"}' --count list_orders
+```
+
+```text
+PASS  one call: The tool acted once.
+PASS  the same call, later: The tool gave its first answer again.
+FAIL  three copies at once: The tool acted 3 times.
+FAIL  hang up, then the same call: The tool acted 2 times.
+```
+
+## How it works
+
+- **One plan, one run.** While a run lasts, timers, dates and random bytes belong to a virtual clock. Time moves only when nothing is left to do, so a 60 second timeout costs nothing. The tests compare traces between runs, on a busy machine, and between Node and Chrome.
+- **What is real:** AI Connect's `runConversation` and `McpToolSource`, and the official MCP server SDK.
+- **What is simulated:** the network, the database, the payment provider, the visitor and the model.
+- **Failures follow calls.** Each one is tied to the nth tool call and never to a moment, so removing one leaves the others meaning the same. That is what makes shrinking work.
+- **Checks read the books.** A run is judged after everything settles, by the orders and charges that remain.
+
+## Ask your own AI
+
+The web page has an AI Connect chat whose tools are the simulator. Your own ChatGPT, Claude, Gemini or OpenRouter account can run schedules, and each run shows on the page, so you can check what it says.
+
+## What this does not show
+
+- The model is a script with three temperaments. A real model may do better or worse.
+- Up to two failures at fixed times is a bounded search, and `fuzz` only samples beyond it. Zero found is not a proof.
+- The shops are small examples written for this project. `unique-key` follows the order of work in AI Connect's README, and charging before writing is this project's choice.
+- MCP Tasks, second factors and cosigning are not covered.
+
+Doubletap is an independent project and is not affiliated with TensorPass. Apache-2.0.

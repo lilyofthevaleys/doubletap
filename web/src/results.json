@@ -1,0 +1,717 @@
+{
+ "npm": {
+  "trusting": {
+   "runs": 14076,
+   "failing": 8669,
+   "checks": {
+    "double-order": {
+     "count": 6450,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 7484,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 3756,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1932,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "check-then-write": {
+   "runs": 14076,
+   "failing": 8669,
+   "checks": {
+    "double-order": {
+     "count": 6450,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 7484,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 3756,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1932,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "unique-key": {
+   "runs": 14076,
+   "failing": 8669,
+   "checks": {
+    "double-order": {
+     "count": 6450,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 7484,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 3756,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1932,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "time-window": {
+   "runs": 13404,
+   "failing": 4467,
+   "checks": {
+    "false-failure": {
+     "count": 2855,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-order": {
+     "count": 638,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "cut-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 1056,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "cut-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1202,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "turned-away": {
+     "count": 18,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 2,
+      "siteDeadlineMs": null,
+      "faults": []
+     }
+    }
+   }
+  },
+  "draft": {
+   "runs": 38210,
+   "failing": 4657,
+   "checks": {
+    "false-failure": {
+     "count": 4657,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "draft",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 1
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "main": {
+  "trusting": {
+   "runs": 13992,
+   "failing": 6931,
+   "checks": {
+    "double-order": {
+     "count": 5264,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 6230,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1872,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 648,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
+       }
+      ]
+     }
+    }
+   }
+  },
+  "check-then-write": {
+   "runs": 13992,
+   "failing": 6216,
+   "checks": {
+    "double-order": {
+     "count": 4498,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 5480,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1872,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 648,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
+       }
+      ]
+     }
+    }
+   }
+  },
+  "unique-key": {
+   "runs": 13992,
+   "failing": 5411,
+   "checks": {
+    "double-order": {
+     "count": 3684,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 4610,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "lost-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1818,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 648,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
+       }
+      ]
+     }
+    }
+   }
+  },
+  "time-window": {
+   "runs": 13404,
+   "failing": 1790,
+   "checks": {
+    "double-order": {
+     "count": 342,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "cut-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "double-charge": {
+     "count": 678,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "cut-answer",
+        "call": 0
+       }
+      ]
+     }
+    },
+    "paid-for-nothing": {
+     "count": 1162,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": null,
+      "faults": [
+       {
+        "kind": "crash",
+        "call": 0,
+        "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 303,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "attentive",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
+       }
+      ]
+     }
+    },
+    "turned-away": {
+     "count": 18,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "off",
+      "orders": 2,
+      "siteDeadlineMs": null,
+      "faults": []
+     }
+    }
+   }
+  },
+  "draft": {
+   "runs": 38182,
+   "failing": 186,
+   "checks": {
+    "false-failure": {
+     "count": 186,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "draft",
+      "model": "eager",
+      "approval": "attentive",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 1,
+        "ms": 65000
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

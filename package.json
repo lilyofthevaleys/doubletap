@@ -1,0 +1,42 @@
+{
+  "name": "doubletap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tensorpass/aiconnect": "^0.1.27",
+    "@tensorpass/aiconnect-react": "^0.1.27",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "description": "Finds the network failure that makes an AI agent place your order twice, and shrinks it to the smallest one.",
+  "license": "Apache-2.0",
+  "author": "Charlene Athena",
+  "repository": "github:lilyofthevaleys/doubletap",
+  "bin": {
+    "doubletap": "./src/cli.ts"
+  },
+  "scripts": {
+    "sdk": "node scripts/build-sdk.mjs main 291a1cb6565d8ce4f81eadaf563d2d18144a8810",
+    "typecheck": "tsc -p . && tsc -p web",
+    "test": "node --test --test-concurrency=4 --test-timeout=60000 \"test/*.test.ts\"",
+    "test:web": "playwright test",
+    "results": "node scripts/results.mjs",
+    "dev": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts"
+  }
+}
