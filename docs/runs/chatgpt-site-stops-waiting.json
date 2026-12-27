@@ -1,0 +1,72 @@
+{
+ "format": "doubletap-run",
+ "v": 1,
+ "kind": "story",
+ "recorded": "2026-12-28",
+ "aiconnect": "main at 291a1cb",
+ "provider": "ChatGPT",
+ "build": "main",
+ "plan": {
+  "v": 1,
+  "seed": 1,
+  "shop": "unique-key",
+  "model": "careful",
+  "approval": "off",
+  "orders": 1,
+  "siteDeadlineMs": 10000,
+  "faults": [
+   {
+    "kind": "stall",
+    "call": 0,
+    "ms": 65000
+   }
+  ]
+ },
+ "system": "You are the assistant on a bookshop's website. Help the customer with the tools you have. The customer has already confirmed whatever they ask you to order, so do not ask them to confirm it.",
+ "answers": [
+  {
+   "saw": "2fc9fc76",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "toolCalls": [
+      {
+       "id": "call_4665ff7deec0410d85e0da3464433dec",
+       "name": "place_order",
+       "arguments": {
+        "title": "Piranesi"
+       }
+      }
+     ]
+    },
+    "finishReason": "toolCalls",
+    "model": "gpt-6-luna",
+    "usage": {
+     "inputTokens": 147,
+     "outputTokens": 20,
+     "cachedInputTokens": 0
+    }
+   },
+   "tookMs": 1185
+  },
+  {
+   "saw": "20bb0929",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I couldn’t complete the order because the checkout timed out. No order confirmation came through, so please try again."
+    },
+    "finishReason": "stop",
+    "model": "gpt-6-luna",
+    "usage": {
+     "inputTokens": 184,
+     "outputTokens": 27,
+     "cachedInputTokens": 0
+    }
+   },
+   "tookMs": 1172
+  }
+ ],
+ "hash": "e97a73bb"
+}

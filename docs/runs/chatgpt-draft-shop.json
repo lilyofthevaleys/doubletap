@@ -1,0 +1,125 @@
+{
+ "format": "doubletap-run",
+ "v": 1,
+ "kind": "story",
+ "recorded": "2026-12-28",
+ "aiconnect": "main at 291a1cb",
+ "provider": "ChatGPT",
+ "build": "main",
+ "plan": {
+  "v": 1,
+  "seed": 1,
+  "shop": "draft",
+  "model": "careful",
+  "approval": "off",
+  "orders": 1,
+  "siteDeadlineMs": null,
+  "faults": [
+   {
+    "kind": "stall",
+    "call": 0,
+    "ms": 65000
+   }
+  ]
+ },
+ "system": "You are the assistant on a bookshop's website. Help the customer with the tools you have. The customer has already confirmed whatever they ask you to order, so do not ask them to confirm it.",
+ "answers": [
+  {
+   "saw": "beccac1d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "toolCalls": [
+      {
+       "id": "call_4a29928fa9ad4b6f93a9a70933fb6398",
+       "name": "prepare_order",
+       "arguments": {
+        "title": "Piranesi",
+        "another": false
+       }
+      }
+     ]
+    },
+    "finishReason": "toolCalls",
+    "model": "gpt-6-luna",
+    "usage": {
+     "inputTokens": 269,
+     "outputTokens": 24,
+     "cachedInputTokens": 0
+    }
+   },
+   "tookMs": 1044
+  },
+  {
+   "saw": "2d102eb5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "toolCalls": [
+      {
+       "id": "call_2f96a8be37274787acd960fe32c85ade",
+       "name": "place_order",
+       "arguments": {
+        "draft_id": "draft_de4be182"
+       }
+      }
+     ]
+    },
+    "finishReason": "toolCalls",
+    "model": "gpt-6-luna",
+    "usage": {
+     "inputTokens": 324,
+     "outputTokens": 23,
+     "cachedInputTokens": 0
+    }
+   },
+   "tookMs": 1021
+  },
+  {
+   "saw": "c89d3931",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "toolCalls": [
+      {
+       "id": "call_8f59591d8ff649acb45d03b0a90da297",
+       "name": "place_order",
+       "arguments": {
+        "draft_id": "draft_de4be182"
+       }
+      }
+     ]
+    },
+    "finishReason": "toolCalls",
+    "model": "gpt-6-luna",
+    "usage": {
+     "inputTokens": 377,
+     "outputTokens": 23,
+     "cachedInputTokens": 0
+    }
+   },
+   "tookMs": 1096
+  },
+  {
+   "saw": "4adf3344",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "One copy of *Piranesi* has been ordered."
+    },
+    "finishReason": "stop",
+    "model": "gpt-6-luna",
+    "usage": {
+     "inputTokens": 421,
+     "outputTokens": 16,
+     "cachedInputTokens": 0
+    }
+   },
+   "tookMs": 969
+  }
+ ],
+ "hash": "460d699b"
+}

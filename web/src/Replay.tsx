@@ -23,11 +23,13 @@ interface Props {
   playing: boolean;
   technical: boolean;
   onStep: (step: number) => void;
+  // Plays on from this step, unless the replay is somewhere else by now.
+  onAdvance: (from: number) => void;
   onPlaying: (playing: boolean) => void;
   onTechnical: (technical: boolean) => void;
 }
 
-export function Replay({ result, step, playing, technical, onStep, onPlaying, onTechnical }: Props) {
+export function Replay({ result, step, playing, technical, onStep, onAdvance, onPlaying, onTechnical }: Props) {
   const last = result.trace.length;
   const scroller = useRef<HTMLDivElement>(null);
   const names = technical ? LANES : LANE_WORDS;
@@ -40,9 +42,9 @@ export function Replay({ result, step, playing, technical, onStep, onPlaying, on
       onPlaying(false);
       return;
     }
-    const timer = setTimeout(() => onStep(step + 1), pauseAfter(result.trace[step - 1]));
+    const timer = setTimeout(() => onAdvance(step), pauseAfter(result.trace[step - 1]));
     return () => clearTimeout(timer);
-  }, [playing, step, last, result, onStep, onPlaying]);
+  }, [playing, step, last, result, onAdvance, onPlaying]);
 
   // Keeps the current event in view inside the replay, and never moves the page under the reader.
   useEffect(() => {

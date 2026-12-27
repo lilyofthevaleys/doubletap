@@ -161,6 +161,9 @@ export function App() {
     return () => { current = false; };
   }, [plan, build, opened]);
 
+  // A run can arrive just as the timer of the story before it fires, and must keep its own step.
+  const advance = useCallback((from: number) => setStep((now) => (now === from ? from + 1 : now)), []);
+
   const showRun = (next: Opened, ran: RunResult | null) => {
     setOpened(next);
     setNotice('');
@@ -302,7 +305,7 @@ export function App() {
             <>
               <Verdict result={result} step={step} />
               <Replay result={result} step={step} playing={playing} technical={technical}
-                onStep={setStep} onPlaying={setPlaying} onTechnical={setTechnical} />
+                onStep={setStep} onAdvance={advance} onPlaying={setPlaying} onTechnical={setTechnical} />
               {opened ? null : <div className="actions">
                 <button type="button" onClick={shrinkIt} disabled={!broken || busy}>
                   {busy ? 'Simplifying' : 'Simplify this failure'}</button>

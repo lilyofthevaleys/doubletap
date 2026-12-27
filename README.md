@@ -96,6 +96,15 @@ node src/cli.ts run doubletap-run.json --sdk .sdk/main
 
 So a file attached to a bug report can also be tried on a build with the fix. If that build tells the model something else than it was told in the recording, the recorded answers no longer fit, and the run stops and says so.
 
+Two runs with ChatGPT (`gpt-6-luna`) through AI Wallet on 28 December 2026 are in [docs/runs](docs/runs). Each is the first run of its story. Two runs are examples and measure nothing, and the two stories differ in more than the shop.
+
+| Run | What the model did | What the customer was left with |
+| --- | --- | --- |
+| [The site stops waiting](docs/runs/chatgpt-site-stops-waiting.json): recipe shop, busy for 65 s, site timeout of 10 s | Read "signal timed out", said the order was not completed and asked the customer to try again | One order and one charge, 54 s after being told it had failed |
+| [Slow shop, safer design](docs/runs/chatgpt-draft-shop.json): `draft` shop, busy for 65 s | Read that the outcome was unknown and placed the same draft again without checking first | One order, one charge |
+
+In the first run the model did not order twice. It told the customer to, which is the harm of finding 4 with a person in place of the retry.
+
 ### Record your own site's chat
 
 [src/recording/recorder.ts](src/recording/recorder.ts) records any AI Connect conversation. It is not on npm: copy it with [redact.ts](src/recording/redact.ts), which is all it needs.

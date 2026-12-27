@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -92,4 +92,17 @@ test('the command line runs a saved run on the build it is given', async () => {
   const cli = () => execFileSync('node', ['src/cli.ts', 'run', path, '--sdk', '.sdk/main'], { encoding: 'utf8', stdio: 'pipe' });
   assert.throws(cli, (error: { status: number; stdout: string }) => (
     error.status === 1 && error.stdout.includes('card charged 2 times')));
+});
+
+test('the published runs of real models still end as they were saved', async () => {
+  const folder = join(import.meta.dirname, '../docs/runs');
+  const names = readdirSync(folder);
+  assert.equal(names.length, 2);
+  for (const name of names) {
+    const saved = readRunFile(readFileSync(join(folder, name), 'utf8'));
+    assert.ok(saved.kind === 'story');
+    const { result } = await rerun(saved, sdk);
+    assert.equal(result.hash, saved.hash, name);
+    assert.deepEqual([result.orders.length, result.charges.length], [1, 1]);
+  }
 });
