@@ -25,12 +25,14 @@ export class Trace {
   }
 }
 
-// FNV-1a over the whole trace: enough to tell two runs apart, and the same in Node and in a browser.
-export function hashTrace(events: readonly TraceEvent[]): string {
-  const text = JSON.stringify(events);
+// FNV-1a over the whole value: enough to tell two runs apart, and the same in Node and in a browser.
+export function fingerprint(value: unknown): string {
+  const text = JSON.stringify(value);
   let hash = 0x811c9dc5;
   for (let at = 0; at < text.length; at += 1) {
     hash = Math.imul(hash ^ text.charCodeAt(at), 0x01000193) >>> 0;
   }
   return hash.toString(16).padStart(8, '0');
 }
+
+export const hashTrace = (events: readonly TraceEvent[]): string => fingerprint(events);

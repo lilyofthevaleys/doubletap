@@ -137,3 +137,14 @@ export function scriptedModel(model: ModelName, clock: VirtualClock, trace: Trac
     },
   };
 }
+
+// Writes down what a real model answered, in the words the scripted one uses.
+export function tellAnswer(trace: Trace, { message }: ChatResponse, onText?: (delta: string) => void): void {
+  for (const call of message.toolCalls ?? []) {
+    trace.add('model', `Asks for ${call.name}(${JSON.stringify(call.arguments)})`);
+  }
+  if (message.content) {
+    trace.add('model', message.content);
+    onText?.(message.content);
+  }
+}

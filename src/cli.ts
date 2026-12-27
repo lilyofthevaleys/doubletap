@@ -7,12 +7,14 @@ import { parseArgs, styleText } from 'node:util';
 import { randomPlan } from './explore.ts';
 import type { Tally } from './explore.ts';
 import { decodePlan, encodePlan } from './link.ts';
+import { rerun } from './live.ts';
 import { CHECKS } from './oracle.ts';
 import type { Check } from './oracle.ts';
 import { describeFault, readPlan, SHOPS } from './plan.ts';
 import type { Plan, ShopName } from './plan.ts';
 import { sweepShops } from './pool.ts';
 import { isLocal, probe } from './probe.ts';
+import { FORMAT, readRunFile } from './recording/file.ts';
 import { runPlan } from './run.ts';
 import type { RunResult } from './run.ts';
 import { loadSdk } from './sdk.ts';
@@ -25,7 +27,8 @@ const HELP = `doubletap: find the network failure that makes an AI agent place y
   doubletap check [--shop <name>] [--depth 0|1|2] [--sdk <path>] [--json]
       Runs every schedule of up to <depth> faults (1 when left out). Exits 1 when a check breaks.
   doubletap run <plan> [--sdk <path>] [--json]
-      Replays one plan. A plan is a .json file, its JSON, a replay link or the code at the end of one.
+      Replays one plan. A plan is a .json file, its JSON, a replay link or the code at the end of one. A run saved on
+      the web page works too: the recorded answers of its AI meet the build you name.
   doubletap shrink <plan> [--check <name>] [--sdk <path>]
       Reduces a failing plan to the smallest one that still fails.
   doubletap fuzz [--shop <name>] [--runs 500] [--seed 1] [--sdk <path>]
@@ -132,8 +135,21 @@ async function check(): Promise<number> {
   return [...tallies.values()].some((tally) => tally.failing > 0) ? 1 : 0;
 }
 
+async function resultOf(given: string | undefined): Promise<RunResult> {
+  const sdk = await loadSdk(values.sdk);
+  const written = given?.endsWith('.json') ? readFileSync(given, 'utf8') : '';
+  if (!written.includes(`"${FORMAT}"`)) {
+    return runPlan(planFrom(given), sdk);
+  }
+  const saved = readRunFile(written);
+  if (saved.kind === 'chat') {
+    throw new Usage('This file is a chat of another site, which can be read on the web page and not run again.');
+  }
+  return (await rerun(saved, sdk)).result;
+}
+
 async function run(): Promise<number> {
-  const result = await runPlan(planFrom(positionals[1]), await loadSdk(values.sdk));
+  const result = await resultOf(positionals[1]);
   if (values.json) {
     print(JSON.stringify(result, null, 2));
   } else {

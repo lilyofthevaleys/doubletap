@@ -84,6 +84,34 @@ npm run bench -- --replay   # repeats a recorded run, free and without a key
 
 A paid run reads `OPENROUTER_API_KEY` from the environment or from `.env`, which Git ignores. Every answer is recorded, so a run that stops early goes on where it stopped. A failure is tied to the model's nth order, so a model that lists the orders first still meets it.
 
+### Run it with your own AI
+
+On the [web page](https://lilyofthevaleys.github.io/doubletap/), "Run it with my AI" puts your own ChatGPT, Claude, Gemini or OpenRouter account in place of the scripted model, through AI Connect. The shop, the card and the failure stay simulated. The page then shows each answer and tool call with its timing, and what the customer was left with.
+
+"Save this run as a file" writes the plan and the model's answers. The file holds no outcome. Whoever opens it, on the page or here, runs AI Connect again against the same failure and sees the result for themselves, offline and without an account:
+
+```bash
+node src/cli.ts run doubletap-run.json --sdk .sdk/main
+```
+
+So a file attached to a bug report can also be tried on a build with the fix. If that build tells the model something else than it was told in the recording, the recorded answers no longer fit, and the run stops and says so.
+
+### Record your own site's chat
+
+[src/recording/recorder.ts](src/recording/recorder.ts) records any AI Connect conversation. It is not on npm: copy it with [redact.ts](src/recording/redact.ts), which is all it needs.
+
+```ts
+const recorder = new Recorder();
+await recorder.run(runConversation, { session, tools, messages });
+
+const file = { format: 'doubletap-run', v: 1, kind: 'chat', recorded: '2026-12-28', aiconnect: '0.1.27',
+  provider: 'ChatGPT', cut: recorder.cut, steps: recorder.steps() };
+```
+
+"Open a saved run" on the page shows that file. A chat like this can be read and not run again, since the site's tools are not in it.
+
+Keys, email addresses, card numbers and fields with names such as `password` are taken out of both kinds of file. Names, streets and other plain words are not recognised, so read a file before you share it.
+
 ### Test your own server
 
 The probe sends real calls, so it only takes a server on your machine unless you add `--allow-remote`.
@@ -114,7 +142,8 @@ The web page has an AI Connect chat whose tools are the simulator. Your own Chat
 
 ## What this does not show
 
-- The model in the search and on the page is a script with three temperaments. A real model may do better or worse, which is what `npm run bench` is for.
+- The model in the search and in the page's stories is a script with three temperaments. A real model may do better or worse, which is what `npm run bench` and "Run it with my AI" are for.
+- One run with your own AI is one run. The same model may act differently the next time.
 - Up to two failures at fixed times is a bounded search, and `fuzz` only samples beyond it. Zero found is not a proof.
 - The shops are small examples written for this project. `unique-key` follows the order of work in AI Connect's README, and charging before writing is this project's choice.
 - MCP Tasks, second factors and cosigning are not covered.

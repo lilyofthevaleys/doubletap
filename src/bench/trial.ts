@@ -2,7 +2,7 @@
 
 import type { ChatMessage, ProviderSession } from '@tensorpass/aiconnect';
 import { runPlan } from '../run.ts';
-import { outcomeOf, THINK_MS } from '../world/model.ts';
+import { outcomeOf, tellAnswer, THINK_MS } from '../world/model.ts';
 import type { Sdk } from '../world/page.ts';
 import { INSTRUCTIONS, planOf } from './design.ts';
 import type { Trial } from './design.ts';
@@ -72,13 +72,7 @@ export async function runTrial(trial: Trial, sdk: Sdk, ask: Ask): Promise<TrialR
         if (first && answer.message.reasoning_details) {
           reasoning.set(first.id, answer.message.reasoning_details);
         }
-        for (const call of response.message.toolCalls ?? []) {
-          trace.add('model', `Asks for ${call.name}(${JSON.stringify(call.arguments)})`);
-        }
-        if (response.message.content) {
-          trace.add('model', response.message.content);
-          onText?.(response.message.content);
-        }
+        tellAnswer(trace, response, onText);
         return response;
       },
     }),
