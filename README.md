@@ -10,7 +10,7 @@ It runs the real tool loop and MCP client of [AI Connect](https://github.com/ten
 
 ## What it found
 
-The search ran every schedule of up to two failures against five ways to write `place_order`, on AI Connect's main branch at [291a1cb](https://github.com/tensorpass/aiconnect/commit/291a1cb6565d8ce4f81eadaf563d2d18144a8810) (27 December 2026).
+The search ran every schedule of up to two failures against five ways to write `place_order`, on AI Connect 0.1.30 (29 December 2026).
 
 | Shop server | Schedules | Charged twice | Charged, no order |
 | --- | ---: | ---: | ---: |
@@ -22,10 +22,10 @@ The search ran every schedule of up to two failures against five ways to write `
 
 These counts compare the shops with each other. They are not odds: real networks do not pick failures evenly.
 
-1. **"Check before doing it again" is not enough.** If the first order is still in a queue when AI Connect gives up on it, the model checks, sees no order and orders again. Then the first one goes through. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2FyZWZ1bCIsImFwcHJvdmFsIjoib2ZmIiwib3JkZXJzIjoxLCJzaXRlRGVhZGxpbmVNcyI6bnVsbCwiZmF1bHRzIjpbeyJraW5kIjoic3RhbGwiLCJjYWxsIjowLCJtcyI6NjUwMDB9XX0)
-2. **On npm, the idempotency key is not there yet.** AI Connect's README says each call carries one. That code was merged 16 hours after 0.1.27, the latest release on 28 December 2026. The README's sample server makes up a random key when none arrives, so nothing warns the site. On 0.1.27 the first three shops above get identical counts: the key changes nothing.
+1. **"Check before doing it again" is not enough.** If the first order is still in a queue when AI Connect gives up on it, the model checks, sees no order and orders again. Then the first one goes through. An approval card stops this only if the visitor declines the second card. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2FyZWZ1bCIsImFwcHJvdmFsIjoib2ZmIiwib3JkZXJzIjoxLCJzaXRlRGVhZGxpbmVNcyI6bnVsbCwiZmF1bHRzIjpbeyJraW5kIjoic3RhbGwiLCJjYWxsIjowLCJtcyI6NjUwMDB9XX0)
+2. **The idempotency key covers copies of one call, not a second call.** 0.1.30 sends a key with each call, which 0.1.27 did not. The key stops a request the browser repeats by itself. A model that calls again gets a new key, so finding 1 stays.
 3. **A one minute window closes just before the retry.** When the connection closes inside an answer, AI Connect waits 60 seconds for the rest. A model that then calls again arrives 60.3 seconds after the first order. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidGltZS13aW5kb3ciLCJtb2RlbCI6ImVhZ2VyIiwiYXBwcm92YWwiOiJvZmYiLCJvcmRlcnMiOjEsInNpdGVEZWFkbGluZU1zIjpudWxsLCJmYXVsdHMiOlt7ImtpbmQiOiJjdXQtYW5zd2VyIiwiY2FsbCI6MH1dfQ)
-4. **A site's own fetch timeout reads as a failure.** The model is told the order failed while it is going through. This is AI Connect's open issue [#1725](https://github.com/tensorpass/aiconnect/issues/1725), which the search found by itself. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2FyZWZ1bCIsImFwcHJvdmFsIjoib2ZmIiwib3JkZXJzIjoxLCJzaXRlRGVhZGxpbmVNcyI6MTAwMDAsImZhdWx0cyI6W3sia2luZCI6InN0YWxsIiwiY2FsbCI6MCwibXMiOjY1MDAwfV19)
+4. **A site's own fetch timeout reads as a failure.** The model is told the order failed while it is going through. The search found this by itself, and it was also reported as [#1725](https://github.com/tensorpass/aiconnect/issues/1725). TensorPass closed that issue on 29 December 2026: a deadline a site adds to its own fetch is the site's choice. A site that sets one should know that the model reads it as a failure. [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2FyZWZ1bCIsImFwcHJvdmFsIjoib2ZmIiwib3JkZXJzIjoxLCJzaXRlRGVhZGxpbmVNcyI6MTAwMDAsImZhdWx0cyI6W3sia2luZCI6InN0YWxsIiwiY2FsbCI6MCwibXMiOjY1MDAwfV19)
 5. **A crash between the charge and the order keeps the money.** [Replay](https://lilyofthevaleys.github.io/doubletap/#plan=eyJ2IjoxLCJzZWVkIjoxLCJzaG9wIjoidW5pcXVlLWtleSIsIm1vZGVsIjoiY2F1dGlvdXMiLCJhcHByb3ZhbCI6Im9mZiIsIm9yZGVycyI6MSwic2l0ZURlYWRsaW5lTXMiOm51bGwsImZhdWx0cyI6W3sia2luZCI6ImNyYXNoIiwiY2FsbCI6MCwicG9pbnQiOiJhZnRlci1jaGFyZ2UifV19)
 
 ## The shop that holds
@@ -96,7 +96,7 @@ node src/cli.ts run doubletap-run.json --sdk .sdk/main
 
 So a file attached to a bug report can also be tried on a build with the fix. If that build tells the model something else than it was told in the recording, the recorded answers no longer fit, and the run stops and says so.
 
-Two runs with ChatGPT (`gpt-6-luna`) through AI Wallet on 28 December 2026 are in [docs/runs](docs/runs). Each is the first run of its story. Two runs are examples and measure nothing, and the two stories differ in more than the shop.
+Two runs with ChatGPT (`gpt-6-luna`) through AI Wallet on 28 December 2026, on AI Connect's main branch at 291a1cb, are in [docs/runs](docs/runs). On 0.1.30 the recorded answers still fit and both end the same way. Each is the first run of its story. Two runs are examples and measure nothing, and the two stories differ in more than the shop.
 
 | Run | What the model did | What the customer was left with |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ In the first run the model did not order twice. It told the customer to, which i
 const recorder = new Recorder();
 await recorder.run(runConversation, { session, tools, messages });
 
-const file = { format: 'doubletap-run', v: 1, kind: 'chat', recorded: '2026-12-28', aiconnect: '0.1.27',
+const file = { format: 'doubletap-run', v: 1, kind: 'chat', recorded: '2026-12-30', aiconnect: '0.1.30',
   provider: 'ChatGPT', cut: recorder.cut, steps: recorder.steps() };
 ```
 

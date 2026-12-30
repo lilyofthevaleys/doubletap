@@ -8,8 +8,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "@tensorpass/aiconnect": "^0.1.27",
-    "@tensorpass/aiconnect-react": "^0.1.27",
+    "@tensorpass/aiconnect": "^0.1.30",
+    "@tensorpass/aiconnect-react": "^0.1.30",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -31,7 +31,7 @@
     "doubletap": "./src/cli.ts"
   },
   "scripts": {
-    "sdk": "node scripts/build-sdk.mjs main 291a1cb6565d8ce4f81eadaf563d2d18144a8810",
+    "sdk": "node scripts/build-sdk.mjs main e87f5953b39f130eb02971cff33c6d9eaf55f22d",
     "typecheck": "tsc -p . && tsc -p web",
     "test": "node --test --test-concurrency=4 --test-timeout=60000 \"test/*.test.ts\"",
     "test:web": "playwright test",

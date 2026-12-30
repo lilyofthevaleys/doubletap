@@ -1,11 +1,11 @@
 {
  "npm": {
   "trusting": {
-   "runs": 14076,
-   "failing": 8669,
+   "runs": 13992,
+   "failing": 6931,
    "checks": {
     "double-order": {
-     "count": 6450,
+     "count": 5264,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -23,25 +23,7 @@
      }
     },
     "double-charge": {
-     "count": 7484,
-     "plan": {
-      "v": 1,
-      "seed": 1,
-      "shop": "trusting",
-      "model": "eager",
-      "approval": "off",
-      "orders": 1,
-      "siteDeadlineMs": null,
-      "faults": [
-       {
-        "kind": "lost-answer",
-        "call": 0
-       }
-      ]
-     }
-    },
-    "false-failure": {
-     "count": 3756,
+     "count": 6230,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -59,7 +41,7 @@
      }
     },
     "paid-for-nothing": {
-     "count": 1932,
+     "count": 1872,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -73,6 +55,25 @@
         "kind": "crash",
         "call": 0,
         "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 648,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "trusting",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
        }
       ]
      }
@@ -80,11 +81,11 @@
    }
   },
   "check-then-write": {
-   "runs": 14076,
-   "failing": 8669,
+   "runs": 13992,
+   "failing": 6216,
    "checks": {
     "double-order": {
-     "count": 6450,
+     "count": 4498,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -102,25 +103,7 @@
      }
     },
     "double-charge": {
-     "count": 7484,
-     "plan": {
-      "v": 1,
-      "seed": 1,
-      "shop": "check-then-write",
-      "model": "eager",
-      "approval": "off",
-      "orders": 1,
-      "siteDeadlineMs": null,
-      "faults": [
-       {
-        "kind": "lost-answer",
-        "call": 0
-       }
-      ]
-     }
-    },
-    "false-failure": {
-     "count": 3756,
+     "count": 5480,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -138,7 +121,7 @@
      }
     },
     "paid-for-nothing": {
-     "count": 1932,
+     "count": 1872,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -152,6 +135,25 @@
         "kind": "crash",
         "call": 0,
         "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 648,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "check-then-write",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
        }
       ]
      }
@@ -159,11 +161,11 @@
    }
   },
   "unique-key": {
-   "runs": 14076,
-   "failing": 8669,
+   "runs": 13992,
+   "failing": 5411,
    "checks": {
     "double-order": {
-     "count": 6450,
+     "count": 3684,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -181,25 +183,7 @@
      }
     },
     "double-charge": {
-     "count": 7484,
-     "plan": {
-      "v": 1,
-      "seed": 1,
-      "shop": "unique-key",
-      "model": "eager",
-      "approval": "off",
-      "orders": 1,
-      "siteDeadlineMs": null,
-      "faults": [
-       {
-        "kind": "lost-answer",
-        "call": 0
-       }
-      ]
-     }
-    },
-    "false-failure": {
-     "count": 3756,
+     "count": 4610,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -217,7 +201,7 @@
      }
     },
     "paid-for-nothing": {
-     "count": 1932,
+     "count": 1818,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -231,6 +215,25 @@
         "kind": "crash",
         "call": 0,
         "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 648,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "unique-key",
+      "model": "eager",
+      "approval": "off",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
        }
       ]
      }
@@ -239,28 +242,10 @@
   },
   "time-window": {
    "runs": 13404,
-   "failing": 4467,
+   "failing": 1790,
    "checks": {
-    "false-failure": {
-     "count": 2855,
-     "plan": {
-      "v": 1,
-      "seed": 1,
-      "shop": "time-window",
-      "model": "eager",
-      "approval": "off",
-      "orders": 1,
-      "siteDeadlineMs": null,
-      "faults": [
-       {
-        "kind": "lost-answer",
-        "call": 0
-       }
-      ]
-     }
-    },
     "double-order": {
-     "count": 638,
+     "count": 342,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -278,7 +263,7 @@
      }
     },
     "double-charge": {
-     "count": 1056,
+     "count": 678,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -296,7 +281,7 @@
      }
     },
     "paid-for-nothing": {
-     "count": 1202,
+     "count": 1162,
      "plan": {
       "v": 1,
       "seed": 1,
@@ -310,6 +295,25 @@
         "kind": "crash",
         "call": 0,
         "point": "after-charge"
+       }
+      ]
+     }
+    },
+    "false-failure": {
+     "count": 303,
+     "plan": {
+      "v": 1,
+      "seed": 1,
+      "shop": "time-window",
+      "model": "eager",
+      "approval": "attentive",
+      "orders": 1,
+      "siteDeadlineMs": 10000,
+      "faults": [
+       {
+        "kind": "stall",
+        "call": 0,
+        "ms": 65000
        }
       ]
      }
@@ -330,23 +334,24 @@
    }
   },
   "draft": {
-   "runs": 38210,
-   "failing": 4657,
+   "runs": 38182,
+   "failing": 186,
    "checks": {
     "false-failure": {
-     "count": 4657,
+     "count": 186,
      "plan": {
       "v": 1,
       "seed": 1,
       "shop": "draft",
       "model": "eager",
-      "approval": "off",
+      "approval": "attentive",
       "orders": 1,
-      "siteDeadlineMs": null,
+      "siteDeadlineMs": 10000,
       "faults": [
        {
-        "kind": "lost-answer",
-        "call": 1
+        "kind": "stall",
+        "call": 1,
+        "ms": 65000
        }
       ]
      }

@@ -50,11 +50,11 @@ test('a site deadline makes the model read an order in progress as failed (tenso
   assert.ok(!(await broken({ shop: 'unique-key', faults })).includes('false-failure'));
 });
 
-test('0.1.27 reads a lost answer as a failure, so the model orders again', async () => {
+test('a lost answer reads as an unknown outcome, so a careful model finds its order', async () => {
   const faults: Plan['faults'] = [{ kind: 'lost-answer', call: 0 }];
   const result = await runPlan({ ...DEFAULT_PLAN, shop: 'unique-key', model: 'careful', faults }, sdk);
-  assert.ok(result.trace.some((event) => event.text === 'Model reads: Tool error: Failed to fetch'));
-  assert.equal(result.orders.length, 2);
+  assert.ok(result.trace.some((event) => event.text.includes('Its outcome is unknown')));
+  assert.equal(result.orders.length, 1);
 });
 
 test('a crash after the charge leaves a charge with no order, except in the draft shop', async () => {

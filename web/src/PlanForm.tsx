@@ -53,7 +53,7 @@ export function PlanForm({ plan, build, calls, onPlan, onBuild }: Props) {
         words={{ none: 'when AI Connect does', set: `after ${(plan.siteDeadlineMs ?? 10_000) / 1000} seconds` }}
         onChange={(set) => onPlan({ ...plan, siteDeadlineMs: set === 'none' ? null : 10_000 })} />
       <Choice label="AI Connect version" value={build} options={['npm', 'main']}
-        words={{ npm: '0.1.27, the latest release', main: 'unreleased, 27 Dec 2026' }} onChange={onBuild} />
+        words={{ npm: '0.1.30, released 29 Dec 2026', main: 'unreleased, 30 Dec 2026' }} onChange={onBuild} />
       <fieldset>
         <legend>What goes wrong</legend>
         {plan.faults.length === 0 ? <p className="hint">Nothing yet.</p> : null}
